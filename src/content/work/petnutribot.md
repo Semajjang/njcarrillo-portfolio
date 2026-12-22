@@ -34,7 +34,7 @@ If the system isn't confident in what it found, it can say so instead of guessin
 
 ## The decision that mattered
 
-We compared three models for finding the answer inside a passage: BERT, RoBERTa and DeBERTa-v3. DeBERTa-v3 was the most accurate, but it took about twice as long as the other two.
+We compared three models for finding the answer inside a passage: BERT, RoBERTa and DeBERTa-v3. DeBERTa-v3 scored highest in our test, but it took about twice as long as the other two.
 
 We chose it anyway. Waiting a little over a second for a better answer is a fair trade when the question is about an animal's health. For a tool that had to answer thousands of people at once, the choice might have been different.
 
@@ -42,8 +42,8 @@ We chose it anyway. Waiting a little over a second for a better answer is a fair
 
 Finding the right passage was the strong part. In our tests, the search reliably brought back text that held the answer.
 
-Marking exactly where an answer starts and ends was much harder. The system often found the right sentence but took a few words too many or too few, and questions whose answer was spread over several places were the hardest.
+Marking exactly where an answer starts and ends was much harder. Checked question by question, the system often found part of the answer but rarely the exact words we expected. Questions whose answer was spread over several places were the hardest.
 
-The test was also small, at 14 questions. That is enough to compare three models side by side, but not enough to promise how the system does on any question a pet owner might ask. The next step I'd take is a much larger set of questions, written by people who weren't involved in building it.
+The test was also small, at 14 questions. That is enough for a first comparison, but not for a firm ranking of the models, or to promise how the system does on any question a pet owner might ask. The next step I'd take is a much larger set of questions, written by people who weren't involved in building it.
 
 PetNutriBot helps people find what the guidelines say. It doesn't replace a vet.
