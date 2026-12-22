@@ -20,7 +20,7 @@ test.beforeEach(({ page }) => {
 test('each section gets its shape', async ({ page }) => {
   await page.goto('/');
   for (const shape of ['face', 'paw', 'match', 'pose', 'calm', 'hello']) {
-    await page.locator(`[data-shape=${shape}]:not(canvas)`).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    await page.locator(`[data-shape=${shape}]:not(canvas)`).first().evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
     await expect(canvas(page)).toHaveAttribute('data-current', shape);
     await expect.poll(() => painted(page)).toBeGreaterThan(1000);
   }
@@ -101,7 +101,7 @@ for (const [width, height] of [[1900, 902], [1280, 720], [390, 800], [844, 390]]
       await scrollContactTo(page, part);
       await expect(canvas(page)).toHaveAttribute('data-current', 'hello');
       await expect(text).toHaveCSS('opacity', '1');
-      for (const name of ['Email me', 'LinkedIn']) await expect(page.getByRole('link', { name })).toBeInViewport({ ratio: 1 });
+      for (const name of ['Email me', 'LinkedIn', 'GitHub']) await expect(page.getByRole('link', { name })).toBeInViewport({ ratio: 1 });
       const at = await page.evaluate(() => ({
         greeting: document.querySelector('.greeting')!.getBoundingClientRect().top,
         experience: document.querySelector('.jobs')!.getBoundingClientRect().bottom,
