@@ -76,33 +76,54 @@ test('pauses while the tab is hidden', async ({ page }) => {
   await expect.poll(() => capture(page)).not.toBe(before);
 });
 
+const scrollContactTo = (page: Page, part: number) =>
+  page.evaluate((p) => {
+    const top = document.querySelector('#contact')!.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top - innerHeight * p, behavior: 'instant' });
+  }, part);
+
 for (const [width, height] of [[1900, 902], [1280, 720], [390, 800], [844, 390]]) {
-  test(`the greeting stays right above the contact buttons at ${width}x${height}`, async ({ page }) => {
+  test(`the greeting and buttons appear together and stay at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
-    for (const offset of [0.3, 0.15, 0]) {
-      await page.evaluate((part) => {
-        const top = document.querySelector('#contact')!.getBoundingClientRect().top + scrollY;
-        scrollTo({ top: top - innerHeight * part, behavior: 'instant' });
-      }, offset);
+    const text = page.locator('#contact .text');
+
+    await scrollContactTo(page, 0.6);
+    await expect(canvas(page)).toHaveAttribute('data-current', 'calm');
+    await expect(text).toHaveCSS('opacity', '0');
+
+    // Right before the greeting appears, some of the experience section still shows.
+    await scrollContactTo(page, 0.36);
+    expect(await page.locator('.jobs').evaluate((el) => el.getBoundingClientRect().bottom)).toBeGreaterThan(0);
+
+    const positions = new Set<number>();
+    for (const part of [0.34, 0.15, 0, -0.2]) {
+      await scrollContactTo(page, part);
       await expect(canvas(page)).toHaveAttribute('data-current', 'hello');
-      // Distance from the top of the drawn greeting to the text under it.
-      const gap = () =>
-        page.evaluate(() => {
-          const c = document.querySelector<HTMLCanvasElement>('#dots')!;
-          const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
-          const rows = Array.from({ length: c.height }, (_, y) => {
-            let n = 0;
-            for (let x = 0; x < c.width; x++) if (data[(y * c.width + x) * 4 + 3]) n++;
-            return n;
-          });
-          const top = rows.findIndex((n) => n > 10) / (c.height / innerHeight);
-          return document.querySelector('#contact p')!.getBoundingClientRect().top - top;
-        });
-      const greeting = (Math.min(width * 0.86, height * 1.5, 980) * 190) / 700;
-      await expect.poll(gap, { timeout: 6000 }).toBeLessThan(greeting + 60);
-      expect(await gap()).toBeGreaterThan(greeting * 0.6);
+      await expect(text).toHaveCSS('opacity', '1');
+      for (const name of ['Email me', 'LinkedIn']) await expect(page.getByRole('link', { name })).toBeInViewport({ ratio: 1 });
+      const at = await page.evaluate(() => ({
+        greeting: document.querySelector('.greeting')!.getBoundingClientRect().top,
+        experience: document.querySelector('.jobs')!.getBoundingClientRect().bottom,
+      }));
+      expect(at.experience).toBeLessThan(at.greeting);
+      positions.add(Math.round(at.greeting));
     }
-    for (const name of ['Email me', 'LinkedIn']) await expect(page.getByRole('link', { name })).toBeInViewport({ ratio: 1 });
+    expect(positions.size).toBe(1);
   });
 }
+
+test('tabbing to a contact button brings it into view', async ({ page }) => {
+  await page.goto('/');
+  await expect(canvas(page)).toHaveAttribute('data-current', 'face');
+  await page.getByRole('link', { name: 'Email me' }).focus();
+  await expect(canvas(page)).toHaveAttribute('data-current', 'hello');
+  await expect(page.locator('#contact .text')).toHaveCSS('opacity', '1');
+});
+
+test('the Experience link shows the experience section, even on a very tall screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 2160 });
+  await page.goto('/');
+  await page.locator('#experience').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(canvas(page)).toHaveAttribute('data-current', 'calm');
+});

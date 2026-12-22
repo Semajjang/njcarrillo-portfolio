@@ -109,7 +109,7 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
   h1 + p { margin-top: 28px; }
   .text .note { max-width: 42ch; margin-top: 16px; color: var(--ink); font-size: 18px; font-weight: 500; }
 
-  .experience { display: block; }
+  .experience { display: block; min-height: 60vh; }
   .experience h2 { font-size: clamp(34px, 4vw, 56px); }
   .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(32px, 6vw, 96px); margin-top: 48px; }
   .jobs p { max-width: 48ch; color: var(--muted); }
@@ -120,6 +120,20 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
   .contact .text { width: auto; }
   .contact .text p { margin: auto; }
   .contact .actions { justify-content: center; }
+
+  /* Once the dots are running, the greeting and buttons stay on screen and fade in together. */
+  :global(html[data-showing]) .contact { min-height: 120vh; }
+  :global(html[data-showing]) .contact .text {
+    position: fixed;
+    inset: 0;
+    width: max-content;
+    height: max-content;
+    margin: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  :global(html[data-showing='hello']) .contact .text { opacity: 1; pointer-events: auto; transition: opacity 0.5s 0.25s; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   @media (max-height: 500px) {

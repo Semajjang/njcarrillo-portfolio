@@ -51,9 +51,8 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
   let height = 0;
   let last = 0;
   let request = 0;
-  /** A place in the page for the current shape. Without one, the shape stays fixed on screen. */
+  /** An element that marks where the current shape goes. Without one, it sits beside the text. */
   let spot: Element | null = null;
-  let spotY: number | null = null;
 
   function build() {
     const count = width <= PHONE_WIDTH ? 64 * 64 : 96 * 96;
@@ -65,11 +64,7 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
   function currentBox(): Box {
     if (!spot) return place(width, height);
     const { left, top, width: size, height: tall } = spot.getBoundingClientRect();
-    const cy = top + tall / 2;
-    // Carry the dots along with the page, so they don't trail behind the scroll.
-    if (spotY !== null) for (const dot of dots) dot.y += cy - spotY;
-    spotY = cy;
-    return { cx: left + size / 2, cy, size };
+    return { cx: left + size / 2, cy: top + tall / 2, size };
   }
 
   function draw(now: number) {
@@ -120,16 +115,15 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
   }
 
   function pickShape() {
-    const current = sections.findLast((s) => s.getBoundingClientRect().top < innerHeight * 0.55) ?? sections[0];
+    // The greeting waits a little longer, so it doesn't cover the end of the section before it.
+    const reached = (s: HTMLElement) => s.getBoundingClientRect().top < innerHeight * (s.dataset.shape === 'hello' ? 0.35 : 0.55);
+    const current = sections.findLast(reached) ?? sections[0];
     const next = current.dataset.shape as ShapeName;
-    if (canvas.dataset.current === next) {
-      if (spot && reduced.matches) refresh();
-      return;
-    }
+    if (canvas.dataset.current === next) return;
     shape = next;
     spot = current.querySelector('[data-dots-here]');
-    spotY = null;
     canvas.dataset.current = next;
+    document.documentElement.dataset.showing = next; // lets the page style itself to match
     if (reduced.matches) refresh();
   }
 
@@ -147,6 +141,9 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
     addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { pointer.x = e.clientX; pointer.y = e.clientY; } }, { signal });
     document.documentElement.addEventListener('pointerleave', () => (pointer.x = pointer.y = -999), { signal });
     document.addEventListener('visibilitychange', refresh, { signal });
+    // Tabbing to something that only shows with its shape should scroll there.
+    for (const section of sections)
+      section.addEventListener('focusin', () => section.querySelector('[data-dots-here]') && canvas.dataset.current !== section.dataset.shape && section.scrollIntoView(), { signal });
     reduced.addEventListener('change', refresh, { signal });
     loading.then(() => {
       if (signal.aborted || photo === startedWith) return;
