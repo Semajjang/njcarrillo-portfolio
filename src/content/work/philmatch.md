@@ -1,6 +1,6 @@
 ---
 title: PhilMatch
-summary: Finds the right job for a resume, then explains why it fits.
+summary: Matches resumes with jobs, then explains why they fit.
 note: Undergraduate thesis, 2026
 shape: match
 madeWith: [Leander Jay A. Villar]
@@ -31,7 +31,7 @@ What counts most depends on the role. For a fresh graduate, education matters mo
 
 A common way to improve a ranking is to add one more model that reads each pair of documents and gives a final score. It can be accurate, but it can't say which skills led to that score.
 
-We scored matches on skills, experience and education instead. That may give up some accuracy, but every result can be traced back to something written in the resume. When a tool affects who gets an interview, people should be able to check its reasons.
+We scored matches on skills, experience and education instead. That may give up some accuracy, but every result lists the skills that match and the ones that are missing. When a tool affects who gets an interview, people should be able to check its reasons.
 
 ## What worked and what didn't
 
@@ -43,7 +43,9 @@ We tested the recruiter side, with 338 job posts and 1,035 resumes with personal
   <li style="--value: 19"><b>19%</b> Matching by keywords</li>
 </ul>
 
-Understanding meaning made the biggest difference by far. Adding skills helped a little more, but that last gain was not statistically significant, so we can't claim it would hold up elsewhere. What the skills clearly add is the explanation.
+Understanding meaning made the biggest difference by far. Adding skills helped a little more, but that last gain was not statistically significant, so we can't claim it would hold up elsewhere. What the skills add is a reason people can check.
+
+We also tested the other direction, finding jobs for a resume. There, PhilMatch did not beat matching by meaning alone. The grades for that direction were incomplete, so this is the part I'd test again first.
 
 The matches were graded by an AI model and then reviewed by hand. That made it possible to grade almost 17,000 pairs, but it isn't the same as asking that many recruiters.
 

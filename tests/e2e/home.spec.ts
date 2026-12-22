@@ -6,7 +6,7 @@ const text = [
   'I build AI that people can use, understand and trust.',
   'Ask what your pet should eat, and get an answer straight from veterinary guidelines.',
   'Published at ICICI 2026, an international conference',
-  'Finds the right job for a resume, then explains why it fits.',
+  'Matches resumes with jobs, then explains why they fit.',
   'Undergraduate thesis, 2026',
   'Watches you exercise and speaks up when your form is off. It runs on a computer the size of a card.',
   'Website, search and ads for a 24/7 roadside-assistance company.',
