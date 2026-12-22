@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Nathaniel James Carrillo | Applied AI"
+  description="Nathaniel James Carrillo builds AI that people can use, understand and trust."
+>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <main>
+    <section data-shape="face">
+      <div class="text">
+        <h1>Nathaniel James Carrillo</h1>
+        <p>I build AI that people can use, understand and trust.</p>
+        <div class="actions">
+          <a class="button" href="#work">See my work</a>
+          <a class="button secondary" href="/CarrilloResume.pdf" download>Download resume</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" data-shape="paw">
+      <div class="text">
+        <h2>PetNutriBot</h2>
+        <p>Ask what your pet should eat, and get an answer straight from veterinary guidelines.</p>
+        <p class="note">
+          <a href="https://icinci.com/2026/schedule.html">Published at ICICI 2026, an international conference</a>
+        </p>
+        <div class="actions">
+          <a class="button" href="/petnutribot" aria-label="See how it works: PetNutriBot">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-shape="match">
+      <div class="text">
+        <h2>PhilMatch</h2>
+        <p>Finds the right job for a resume, then explains why it fits.</p>
+        <p class="note">Undergraduate thesis, 2026</p>
+        <div class="actions">
+          <a class="button" href="/philmatch" aria-label="See how it works: PhilMatch">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-shape="pose">
+      <div class="text">
+        <h2>PoseCoach</h2>
+        <p>Watches you exercise and speaks up when your form is off. It runs on a computer the size of a card.</p>
+        <div class="actions">
+          <a class="button" href="/posecoach" aria-label="See how it works: PoseCoach">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience" data-shape="calm">
+      <h2>Real work for real people</h2>
+      <div class="jobs">
+        <div>
+          <h3>St. Joseph Daycare</h3>
+          <p>Built to replace paper enrollment for a barangay daycare in Cainta with an online system.</p>
+        </div>
+        <div>
+          <h3>The Blocklabs</h3>
+          <p>Internship, April to July 2026. An app that turns typed or spoken requests into blockchain transactions.</p>
+        </div>
+        <div>
+          <h3>FastRescue247</h3>
+          <p>Web and technical consultant, 2026 to present. Website, search and ads for a roadside-assistance company.</p>
+        </div>
+        <div>
+          <h3>Mapúa University</h3>
+          <p>BS Computer Science, specializing in AI. Graduated September 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" data-shape="hello">
+      <div class="text">
+        <h2 class="visually-hidden">Let's talk</h2>
+        <p>I'm looking for an applied AI role.</p>
+        <div class="actions">
+          <a class="button" href="mailto:njamescarrillo@gmail.com">Email me</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/njcarrillo/">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  #dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: relative; z-index: 1; }
+  section { min-height: 100vh; padding: 110px var(--gutter); display: flex; align-items: center; }
+
+  .text { width: min(50%, 640px); }
+  .text p { max-width: 34ch; color: var(--muted); font-size: clamp(19px, 1.6vw, 23px); }
+  h1 + p { margin-top: 28px; }
+  .text .note { max-width: 42ch; margin-top: 16px; color: var(--ink); font-size: 18px; font-weight: 500; }
+
+  .experience { display: block; }
+  .experience h2 { font-size: clamp(34px, 4vw, 56px); }
+  .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(32px, 6vw, 96px); margin-top: 48px; }
+  .jobs p { max-width: 48ch; color: var(--muted); }
+
+  .contact { align-items: flex-end; justify-content: center; padding-bottom: 16vh; text-align: center; }
+  .contact .text { width: auto; }
+  .contact .text p { margin: auto; }
+  .contact .actions { justify-content: center; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (max-width: 820px) {
+    section { align-items: flex-end; padding-bottom: 96px; }
+    .text { width: 100%; }
+    .experience { padding-top: 120px; }
+    .jobs { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  }
+</style>

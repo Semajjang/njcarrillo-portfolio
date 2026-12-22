@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test';
+
+test.use({ javaScriptEnabled: false });
+
+const text = [
+  'I build AI that people can use, understand and trust.',
+  'Ask what your pet should eat, and get an answer straight from veterinary guidelines.',
+  'Published at ICICI 2026, an international conference',
+  'Finds the right job for a resume, then explains why it fits.',
+  'Undergraduate thesis, 2026',
+  'Watches you exercise and speaks up when your form is off. It runs on a computer the size of a card.',
+  'Built to replace paper enrollment for a barangay daycare in Cainta with an online system.',
+  'Internship, April to July 2026. An app that turns typed or spoken requests into blockchain transactions.',
+  'Web and technical consultant, 2026 to present. Website, search and ads for a roadside-assistance company.',
+  'BS Computer Science, specializing in AI. Graduated September 2026.',
+  "I'm looking for an applied AI role.",
+];
+
+test('all homepage text shows without JavaScript', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText('Nathaniel James Carrillo');
+  for (const line of text) await expect(page.getByText(line, { exact: true })).toBeVisible();
+});
+
+test('has no credit claims or private details', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.content()).not.toMatch(/team of|I wrote|lead developer|\+63/i);
+});
+
+test('the resume downloads as a PDF', async ({ page, request }) => {
+  await page.goto('/');
+  const href = await page.getByRole('link', { name: 'Download resume' }).getAttribute('href');
+  const response = await request.get(href!);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('application/pdf');
+});
+
+test('uses the live address as canonical', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://njccarrillo.netlify.app/');
+});
+
+test('sections name their shapes in order', async ({ page }) => {
+  await page.goto('/');
+  const shapes = await page.locator('[data-shape]').evaluateAll((els) => els.map((el) => el.getAttribute('data-shape')));
+  expect(shapes).toEqual(['face', 'paw', 'match', 'pose', 'calm', 'hello']);
+  await expect(page.locator('canvas#dots')).toHaveAttribute('aria-hidden', 'true');
+});
+
+for (const width of [360, 820, 1920]) {
+  test(`nothing overflows sideways at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const overflow = await page.locator('h1, h2, h3, p, a').evaluateAll((els) =>
+      els.filter((el) => el.getBoundingClientRect().right > innerWidth + 1).map((el) => el.textContent));
+    expect(overflow).toEqual([]);
+  });
+}
