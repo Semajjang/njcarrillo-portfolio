@@ -1,12 +1,16 @@
 ---
+import { getImage } from 'astro:assets';
+import me from '../assets/me.jpg';
 import Base from '../layouts/Base.astro';
+
+const photo = await getImage({ src: me, width: 480, format: 'webp' });
 ---
 
 <Base
   title="Nathaniel James Carrillo | Applied AI"
   description="Nathaniel James Carrillo builds AI that people can use, understand and trust."
 >
-  <canvas id="dots" aria-hidden="true"></canvas>
+  <canvas id="dots" aria-hidden="true" data-photo={photo.src}></canvas>
   <main>
     <section data-shape="face">
       <div class="text">
@@ -87,6 +91,12 @@ import Base from '../layouts/Base.astro';
     </section>
   </main>
 </Base>
+
+<script>
+  import { startDots } from '../dots';
+
+  startDots(document.querySelector<HTMLCanvasElement>('#dots')!);
+</script>
 
 <style>
   #dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
