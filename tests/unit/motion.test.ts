@@ -29,6 +29,17 @@ describe('step', () => {
     });
   }
 
+  it('moves at the same speed on 60Hz and 165Hz screens', () => {
+    const distance = (fps: number) => {
+      const dots = createDots(points.length, w, h);
+      dots.forEach((d) => Object.assign(d, { x: 0, y: 0, pull: 0.07 }));
+      for (let f = 0; f < Math.round(fps * 0.1); f++) step(dots, points, scene(0), away, 1000 / fps);
+      return dots[110].x;
+    };
+    expect(distance(165) / distance(60)).toBeGreaterThan(0.8);
+    expect(distance(165) / distance(60)).toBeLessThan(1.25);
+  });
+
   it('keeps every dot on finite coordinates after a 10 second gap', () => {
     for (const shape of [points, matchShape({ width: 2, height: 2, data: new Uint8ClampedArray(16).fill(255) }, 200), poseShape(200), scatterShape(200)]) {
       const dots = createDots(200, w, h);

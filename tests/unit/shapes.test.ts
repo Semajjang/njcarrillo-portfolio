@@ -80,6 +80,11 @@ describe('layout', () => {
     });
   }
 
+  it('keeps the greeting clear of the text on a sideways phone', () => {
+    const { cy, size } = place('hello', 844, 390);
+    expect(cy + (size * 190) / 700 / 2).toBeLessThan(390 * 0.62);
+  });
+
   it('sits in the top part of a phone screen', () => {
     const { cy, size } = place('face', 390, 800);
     expect(cy + size / 2).toBeLessThan(800 * 0.55);

@@ -53,8 +53,12 @@ function radius(p: Point, scene: Scene): number {
 /** Moves every dot by dt milliseconds. With `still`, dots go straight to their targets. */
 export function step(dots: Dot[], points: Point[], scene: Scene, pointer: { x: number; y: number }, dt: number, still = false): void {
   const pose = joints(scene.seconds);
-  const steps = Math.max(1, Math.min(MAX_STEPS, Math.round(dt / STEP_MS)));
-  const grow = 1 - 0.92 ** steps;
+  // Work in 60Hz steps, or part of one, so the speed is the same on every screen.
+  const elapsed = Math.min(MAX_STEPS, Math.max(0, dt / STEP_MS));
+  const steps = Math.max(1, Math.ceil(elapsed));
+  const part = elapsed / steps;
+  const damping = DAMPING ** part;
+  const grow = 1 - 0.92 ** elapsed;
 
   for (let i = 0; i < dots.length; i++) {
     const dot = dots[i];
@@ -76,10 +80,10 @@ export function step(dots: Dot[], points: Point[], scene: Scene, pointer: { x: n
         fx += (px / distance) * push;
         fy += (py / distance) * push;
       }
-      dot.vx = (dot.vx + fx) * DAMPING;
-      dot.vy = (dot.vy + fy) * DAMPING;
-      dot.x += dot.vx;
-      dot.y += dot.vy;
+      dot.vx = (dot.vx + fx * part) * damping;
+      dot.vy = (dot.vy + fy * part) * damping;
+      dot.x += dot.vx * part;
+      dot.y += dot.vy * part;
     }
     dot.r += (r - dot.r) * grow;
   }
