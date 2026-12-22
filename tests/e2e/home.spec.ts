@@ -62,3 +62,12 @@ test('contact links go to the right places', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/njccarrillo/');
   await expect(page.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:njamescarrillo@gmail.com');
 });
+
+test('has a tab icon and a home screen icon', async ({ page, request }) => {
+  await page.goto('/');
+  for (const [selector, type] of [['link[rel=icon][type="image/svg+xml"]', 'image/svg+xml'], ['link[rel=icon][type="image/png"]', 'image/png'], ['link[rel=apple-touch-icon]', 'image/png']]) {
+    const response = await request.get((await page.locator(selector).getAttribute('href'))!);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain(type);
+  }
+});
