@@ -127,3 +127,38 @@ test('the Experience link shows the experience section, even on a very tall scre
   await page.locator('#experience').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
   await expect(canvas(page)).toHaveAttribute('data-current', 'calm');
 });
+
+for (const [width, height] of [[360, 640], [390, 800], [740, 360], [812, 375], [844, 390], [1280, 720]]) {
+  test(`shapes stay off the text at ${width}x${height}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // draws each shape in place at once
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const canvas = page.locator('#dots');
+    for (const shape of ['face', 'paw', 'match', 'pose']) {
+      await page.evaluate((s) => document.querySelector(`[data-shape=${s}]`)!.scrollIntoView(), shape);
+      await expect(canvas).toHaveAttribute('data-current', shape);
+      const { covered, bottom, headerBottom, top } = await canvas.evaluate((el: HTMLCanvasElement, s) => {
+        const ctx = el.getContext('2d')!;
+        const ratio = el.width / innerWidth;
+        const count = (x: number, y: number, w: number, h: number) => {
+          const { data } = ctx.getImageData(x * ratio, y * ratio, Math.max(1, w * ratio), Math.max(1, h * ratio));
+          let n = 0;
+          for (let i = 3; i < data.length; i += 4) if (data[i]) n++;
+          return n;
+        };
+        const parts = [...document.querySelectorAll(`[data-shape=${s}] .text > :not(.actions), [data-shape=${s}] .button`)];
+        const range = document.createRange();
+        const boxes = parts.map((p) => (range.selectNodeContents(p), p.matches('.button') ? p.getBoundingClientRect() : range.getBoundingClientRect()));
+        return {
+          covered: boxes.reduce((n, b) => n + count(b.x, b.y, b.width, b.height), 0),
+          top: Math.min(...boxes.map((b) => b.top)),
+          bottom: Math.max(...boxes.map((b) => b.bottom)),
+          headerBottom: document.querySelector('header')!.getBoundingClientRect().bottom,
+        };
+      }, shape);
+      expect(covered, `${shape} dots under the text`).toBe(0);
+      expect(bottom, `${shape} text and buttons fit`).toBeLessThanOrEqual(height);
+      expect(top, `${shape} text clears the header`).toBeGreaterThanOrEqual(headerBottom);
+    }
+  });
+}
