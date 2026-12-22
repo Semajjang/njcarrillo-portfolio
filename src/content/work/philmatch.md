@@ -3,6 +3,7 @@ title: PhilMatch
 summary: Matches resumes with jobs, then explains why they fit.
 note: Undergraduate thesis, 2026
 shape: match
+builtWith: [Python, Sentence-BERT, FAISS, GLiNER]
 madeWith: [Leander Jay A. Villar]
 ---
 

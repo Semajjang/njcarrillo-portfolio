@@ -3,6 +3,7 @@ title: PoseCoach
 summary: Watches you exercise and speaks up when your form is off.
 note: AI-powered physical therapy and posture coach, 2026
 shape: pose
+builtWith: [Python, MediaPipe, TensorFlow Lite, Raspberry Pi 5, Llama 3.1, RAGAS]
 madeWith: [Carl Emmanuel M. Macabales, Cedric Isaiah D. Bautista, John Paul Benedict R. Monteon, Maria Junella May E. Oalican, Chesney Kayzle A. Bumakil]
 links:
   - { label: See the code, url: 'https://github.com/cemmacabales/pose_est_v2' }

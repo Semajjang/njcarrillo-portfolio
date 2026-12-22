@@ -21,6 +21,7 @@ for (const [slug, { title, shape, madeWith }] of Object.entries(pages)) {
       const words = text.split(/\s+/).length;
       expect(words).toBeGreaterThanOrEqual(400);
       expect(words).toBeLessThanOrEqual(700);
+      expect(text).toMatch(/Built with .*Python/);
       for (const name of madeWith) expect(text).toContain(name);
       expect(text).not.toMatch(/85\.7|0\.861|96\.66|94\.37|645|0\.93|team of|I wrote|my part|lead developer|\+63/i);
       await page.close();

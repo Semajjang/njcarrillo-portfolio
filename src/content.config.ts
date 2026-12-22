@@ -9,6 +9,7 @@ const work = defineCollection({
     summary: z.string(),
     note: z.string().optional(),
     shape: z.enum(['paw', 'match', 'pose']),
+    builtWith: z.array(z.string()),
     madeWith: z.array(z.string()),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   }),

@@ -3,6 +3,7 @@ title: PetNutriBot
 summary: Ask what your pet should eat, and get an answer straight from veterinary guidelines.
 note: IEEE conference paper, ICICI 2026
 shape: paw
+builtWith: [Python, MiniLM, FAISS, BM25, DeBERTa-v3, FLAN-T5]
 madeWith: [Rafael Francisco V. Drilon, Maria Junella May E. Oalican, Lysa V. Comia]
 links:
   - { label: Read the paper, url: 'https://doi.org/10.1109/icici68773.2026.11580418' }

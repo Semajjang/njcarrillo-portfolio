@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, summary, note, shape, madeWith, links } = entry.data;
+const { title, summary, note, shape, builtWith, madeWith, links } = entry.data;
 const { Content } = await render(entry);
 const names = new Intl.ListFormat('en-GB').format(madeWith);
 ---
@@ -25,6 +25,7 @@ const names = new Intl.ListFormat('en-GB').format(madeWith);
     </section>
     <article data-shape="calm">
       <Content />
+      <p class="built"><b>Built with</b> {builtWith.join(', ')}.</p>
       {links.length > 0 && (
         <div class="actions">
           {links.map(({ label, url }, i) => <a class:list={['button', i > 0 && 'secondary']} href={url}>{label}</a>)}
@@ -71,6 +72,8 @@ const names = new Intl.ListFormat('en-GB').format(madeWith);
   article :global(.bars .key::after) { background: var(--accent); }
   article :global(.bars b) { font-weight: 600; }
 
+  article .built { margin-top: 48px; color: var(--muted); }
+  .built b { color: var(--ink); font-weight: 600; }
   .credit { margin-top: 56px; }
   article .credit { color: var(--muted); font-size: 17px; }
 
