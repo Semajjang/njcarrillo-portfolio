@@ -53,6 +53,8 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
   let request = 0;
   /** An element that marks where the current shape goes. Without one, it sits beside the text. */
   let spot: Element | null = null;
+  /** Where the current text begins once its section fills the screen. */
+  let textTop: number | undefined;
 
   function build() {
     const count = width <= PHONE_WIDTH ? 64 * 64 : 96 * 96;
@@ -62,7 +64,7 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
   }
 
   function currentBox(): Box {
-    if (!spot) return place(width, height);
+    if (!spot) return place(width, height, textTop);
     const { left, top, width: size, height: tall } = spot.getBoundingClientRect();
     return { cx: left + size / 2, cy: top + tall / 2, size };
   }
@@ -103,6 +105,11 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
     else request = requestAnimationFrame(loop);
   }
 
+  function measureText() {
+    const text = document.querySelector<HTMLElement>(`[data-shape="${shape}"] .text`);
+    textTop = text ? height - parseFloat(getComputedStyle(text.parentElement!).paddingBottom) - text.offsetHeight : undefined;
+  }
+
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     width = innerWidth;
@@ -111,6 +118,7 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
     canvas.height = height * ratio;
     ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
     if (canvas.dataset.count !== String(width <= PHONE_WIDTH ? 64 * 64 : 96 * 96)) build();
+    measureText();
     refresh();
   }
 
@@ -121,6 +129,7 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
     const next = current.dataset.shape as ShapeName;
     if (canvas.dataset.current === next) return;
     shape = next;
+    measureText();
     spot = current.querySelector('[data-dots-here]');
     canvas.dataset.current = next;
     document.documentElement.dataset.showing = next; // lets the page style itself to match

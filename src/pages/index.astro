@@ -39,7 +39,7 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
     <section data-shape="match">
       <div class="text">
         <h2>PhilMatch</h2>
-        <p>Finds the right job for a resume, then explains why it fits.</p>
+        <p>Matches resumes with jobs, then explains why they fit.</p>
         <p class="note">Undergraduate thesis, 2026</p>
         <div class="actions">
           <a class="button" href="/philmatch" aria-label="See how it works: PhilMatch">See how it works</a>
@@ -53,6 +53,26 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
         <p>Watches you exercise and speaks up when your form is off. It runs on a computer the size of a card.</p>
         <div class="actions">
           <a class="button" href="/posecoach" aria-label="See how it works: PoseCoach">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" data-shape="calm">
+      <h2>More projects</h2>
+      <div class="groups">
+        <div class="group">
+          <h3>Artificial intelligence</h3>
+          <h4>iHeartU</h4>
+          <p>Predicts heart disease risk from patient data, after removing the duplicate records that can make a model look better than it is.</p>
+          <h4>Walkable Streets</h4>
+          <p>Finds sidewalks, crosswalks and curb ramps in street photos, to show where a city is hard to walk.</p>
+        </div>
+        <div class="group">
+          <h3>Software</h3>
+          <h4>GraphTrust</h4>
+          <p>An online marketplace that verifies its sellers and looks for signs of fraud.</p>
+          <h4>St. Joseph Daycare</h4>
+          <p>An online enrollment system, built to replace paper forms at a barangay daycare in Cainta.</p>
         </div>
       </div>
     </section>
@@ -72,17 +92,9 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
           <p class="when">April to July 2026</p>
           <div>
             <h3>The Blocklabs</h3>
-            <p class="role">Intern</p>
+            <p class="role">Software Engineer Intern</p>
           </div>
-          <p>An app that turns typed or spoken requests into blockchain transactions.</p>
-        </li>
-        <li>
-          <p class="when">2026</p>
-          <div>
-            <h3>St. Joseph Daycare</h3>
-            <p class="role">Web project</p>
-          </div>
-          <p>An online enrollment system, built to replace paper forms at a barangay daycare in Cainta.</p>
+          <p>An app that turns plain English into blockchain transactions.</p>
         </li>
         <li>
           <p class="when">Graduated September 2026</p>
@@ -103,6 +115,7 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
         <div class="actions">
           <a class="button" href="mailto:njamescarrillo@gmail.com">Email me</a>
           <a class="button secondary" href="https://www.linkedin.com/in/njccarrillo/">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/Semajjang">GitHub</a>
         </div>
       </div>
     </section>
@@ -125,8 +138,14 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
   h1 + p { margin-top: 28px; }
   .text .note { max-width: 42ch; margin-top: 16px; color: var(--ink); font-size: 18px; font-weight: 500; }
 
+  .more { display: block; min-height: 0; padding-bottom: 60px; }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(32px, 6vw, 96px); margin-top: 44px; }
+  .group h3 { padding-bottom: 14px; border-bottom: 2px dotted var(--dot); color: var(--dot); font-size: 19px; letter-spacing: 0; }
+  .group h4 { margin-top: 26px; font: 600 27px/1.2 var(--display); letter-spacing: -0.015em; }
+  .group p { max-width: 46ch; margin-top: 6px; color: var(--muted); }
+
   .experience { display: block; min-height: 60vh; }
-  .experience h2 { font-size: clamp(34px, 4vw, 56px); }
+  .more h2, .experience h2 { font-size: clamp(34px, 4vw, 56px); }
   .jobs { margin: 52px 0 0; padding: 0; list-style: none; }
   .jobs li {
     position: relative;
@@ -167,13 +186,24 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   @media (max-height: 500px) {
+    section { padding-block: 76px 16px; }
+    .experience { padding-bottom: 110px; }
+    h1 + p { margin-top: 14px; }
     .greeting { width: min(86vw, 110vh); }
   }
 
-  @media (max-width: 820px) {
+  /* Upright phones: the shape goes above the text. */
+  @media (max-width: 820px) and (orientation: portrait) {
     section:not(.contact) { align-items: flex-end; padding-bottom: 96px; }
     .text { width: 100%; }
+  }
+  @media (max-width: 820px) and (orientation: portrait) and (max-height: 700px) {
+    section:not(.contact) { padding-bottom: 40px; }
+  }
+
+  @media (max-width: 820px) {
     .experience { padding-top: 120px; }
+    .groups { grid-template-columns: minmax(0, 1fr); }
     .jobs li { grid-template-columns: minmax(0, 1fr); padding: 0 0 36px 34px; }
     .jobs li::before { top: 5px; }
     .jobs li:not(:last-child)::after { top: 28px; }
