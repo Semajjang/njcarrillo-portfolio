@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found | Nathaniel James Carrillo" description="This page does not exist." noindex>
+  <main>
+    <h1>Page not found</h1>
+    <p>The link may be old, or the address may have a typo.</p>
+    <div class="actions"><a class="button" href="/">Go to the homepage</a></div>
+  </main>
+</Base>
+
+<style>
+  main { min-height: 100vh; padding: 110px var(--gutter); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  p { margin-top: 28px; color: var(--muted); }
+</style>
