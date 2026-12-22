@@ -1,0 +1,181 @@
+---
+import { getImage } from 'astro:assets';
+import me from '../assets/me.jpg';
+import Base from '../layouts/Base.astro';
+
+const photo = await getImage({ src: me, width: 480, format: 'webp' });
+---
+
+<Base
+  title="Nathaniel James Carrillo | Applied AI"
+  description="Nathaniel James Carrillo builds AI that people can use, understand and trust."
+>
+  <canvas id="dots" aria-hidden="true" data-photo={photo.src}></canvas>
+  <main>
+    <section data-shape="face">
+      <div class="text">
+        <h1>Nathaniel James Carrillo</h1>
+        <p>I build AI that people can use, understand and trust.</p>
+        <div class="actions">
+          <a class="button" href="#work">See my work</a>
+          <a class="button secondary" href="/CarrilloResume.pdf" download>Download resume</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" data-shape="paw">
+      <div class="text">
+        <h2>PetNutriBot</h2>
+        <p>Ask what your pet should eat, and get an answer straight from veterinary guidelines.</p>
+        <p class="note">
+          <a href="https://icinci.com/2026/schedule.html">Published at ICICI 2026, an international conference</a>
+        </p>
+        <div class="actions">
+          <a class="button" href="/petnutribot" aria-label="See how it works: PetNutriBot">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-shape="match">
+      <div class="text">
+        <h2>PhilMatch</h2>
+        <p>Finds the right job for a resume, then explains why it fits.</p>
+        <p class="note">Undergraduate thesis, 2026</p>
+        <div class="actions">
+          <a class="button" href="/philmatch" aria-label="See how it works: PhilMatch">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-shape="pose">
+      <div class="text">
+        <h2>PoseCoach</h2>
+        <p>Watches you exercise and speaks up when your form is off. It runs on a computer the size of a card.</p>
+        <div class="actions">
+          <a class="button" href="/posecoach" aria-label="See how it works: PoseCoach">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience" data-shape="calm">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li class="now">
+          <p class="when">2026 to present</p>
+          <div>
+            <h3>FastRescue247</h3>
+            <p class="role">Web and technical consultant</p>
+          </div>
+          <p>Website, search and ads for a 24/7 roadside-assistance company.</p>
+        </li>
+        <li>
+          <p class="when">April to July 2026</p>
+          <div>
+            <h3>The Blocklabs</h3>
+            <p class="role">Intern</p>
+          </div>
+          <p>An app that turns typed or spoken requests into blockchain transactions.</p>
+        </li>
+        <li>
+          <p class="when">2026</p>
+          <div>
+            <h3>St. Joseph Daycare</h3>
+            <p class="role">Web project</p>
+          </div>
+          <p>An online enrollment system, built to replace paper forms at a barangay daycare in Cainta.</p>
+        </li>
+        <li>
+          <p class="when">Graduated September 2026</p>
+          <div>
+            <h3>Mapúa University</h3>
+            <p class="role">BS Computer Science, specializing in AI</p>
+          </div>
+          <p>Where PetNutriBot, PhilMatch and PoseCoach began.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact" class="contact" data-shape="hello">
+      <div class="text">
+        <h2 class="visually-hidden">Let's talk</h2>
+        <div class="greeting" data-dots-here aria-hidden="true"></div>
+        <p>I'm looking for an applied AI role.</p>
+        <div class="actions">
+          <a class="button" href="mailto:njamescarrillo@gmail.com">Email me</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/njccarrillo/">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import { startDots } from '../dots';
+
+  startDots(document.querySelector<HTMLCanvasElement>('#dots')!);
+</script>
+
+<style>
+  #dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: relative; z-index: 1; }
+  section { min-height: 100vh; padding: 110px var(--gutter); display: flex; align-items: center; }
+
+  .text { width: min(50%, 640px); }
+  .text p { max-width: 34ch; color: var(--muted); font-size: clamp(19px, 1.6vw, 23px); }
+  h1 + p { margin-top: 28px; }
+  .text .note { max-width: 42ch; margin-top: 16px; color: var(--ink); font-size: 18px; font-weight: 500; }
+
+  .experience { display: block; min-height: 60vh; }
+  .experience h2 { font-size: clamp(34px, 4vw, 56px); }
+  .jobs { margin: 52px 0 0; padding: 0; list-style: none; }
+  .jobs li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.3fr);
+    gap: 8px clamp(24px, 4vw, 64px);
+    align-items: baseline;
+    padding: 0 0 44px 40px;
+  }
+  .jobs li:last-child { padding-bottom: 0; }
+  .jobs p { color: var(--muted); }
+  .jobs .when { color: var(--ink); font-weight: 500; }
+  /* Dots joined by a line. The orange one is current. */
+  .jobs li::before { content: ''; position: absolute; top: 9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--dot); }
+  .jobs .now::before { background: var(--accent); }
+  .jobs li:not(:last-child)::after { content: ''; position: absolute; top: 33px; bottom: -1px; left: 7px; border-left: 2px dotted var(--dot); opacity: 0.6; }
+
+  .contact { justify-content: center; text-align: center; }
+  /* The dots spell "Let's talk" in this space. */
+  .greeting { width: min(86vw, 150vh, 980px); aspect-ratio: 700 / 190; margin: 0 auto 12px; }
+  .contact .text { width: auto; }
+  .contact .text p { margin: auto; }
+  .contact .actions { justify-content: center; }
+
+  /* Once the dots are running, the greeting and buttons stay on screen and fade in together. */
+  :global(html[data-showing]) .contact { min-height: 120vh; }
+  :global(html[data-showing]) .contact .text {
+    position: fixed;
+    inset: 0;
+    width: max-content;
+    height: max-content;
+    margin: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  :global(html[data-showing='hello']) .contact .text { opacity: 1; pointer-events: auto; transition: opacity 0.5s 0.25s; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (max-height: 500px) {
+    .greeting { width: min(86vw, 110vh); }
+  }
+
+  @media (max-width: 820px) {
+    section:not(.contact) { align-items: flex-end; padding-bottom: 96px; }
+    .text { width: 100%; }
+    .experience { padding-top: 120px; }
+    .jobs li { grid-template-columns: minmax(0, 1fr); padding: 0 0 36px 34px; }
+    .jobs li::before { top: 5px; }
+    .jobs li:not(:last-child)::after { top: 28px; }
+  }
+</style>

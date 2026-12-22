@@ -6,5 +6,5 @@ My portfolio site, live at [njccarrillo.netlify.app](https://njccarrillo.netlify
 npm install
 npm run dev        # local site
 npm test           # unit tests
-npm run test:e2e   # browser tests (run "npx playwright install chromium" once)
+npm run test:e2e   # browser tests (uses your installed Chrome)
 ```
