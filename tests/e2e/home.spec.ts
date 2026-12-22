@@ -60,6 +60,7 @@ for (const width of [360, 820, 1920]) {
 test('contact links go to the right places', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/njccarrillo/');
+  await expect(page.getByRole('link', { name: /Published at ICICI/ })).toHaveAttribute('href', 'https://doi.org/10.1109/icici68773.2026.11580418');
   await expect(page.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:njamescarrillo@gmail.com');
 });
 
