@@ -1,5 +1,5 @@
 // Draws the dots, and changes their shape as the page scrolls.
-import { PHONE_WIDTH, place } from './layout';
+import { PHONE_WIDTH, place, type Box } from './layout';
 import { buildShapes } from './masks';
 import { createDots, step, type Dot } from './motion';
 import { ACCENT, type Point, type ShapeName } from './shapes';
@@ -51,6 +51,9 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
   let height = 0;
   let last = 0;
   let request = 0;
+  /** A place in the page for the current shape. Without one, the shape stays fixed on screen. */
+  let spot: Element | null = null;
+  let spotY: number | null = null;
 
   function build() {
     const count = width <= PHONE_WIDTH ? 64 * 64 : 96 * 96;
@@ -59,9 +62,19 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
     canvas.dataset.count = String(count);
   }
 
+  function currentBox(): Box {
+    if (!spot) return place(width, height);
+    const { left, top, width: size, height: tall } = spot.getBoundingClientRect();
+    const cy = top + tall / 2;
+    // Carry the dots along with the page, so they don't trail behind the scroll.
+    if (spotY !== null) for (const dot of dots) dot.y += cy - spotY;
+    spotY = cy;
+    return { cx: left + size / 2, cy, size };
+  }
+
   function draw(now: number) {
     const still = reduced.matches;
-    const scene = { box: place(shape, width, height), width, height, seconds: still ? STILL_SECONDS : now / 1000 };
+    const scene = { box: currentBox(), width, height, seconds: still ? STILL_SECONDS : now / 1000 };
     const points = shapes[shape];
     step(dots, points, scene, pointer, now - last, still);
     last = now;
@@ -109,8 +122,13 @@ export function startDots(canvas: HTMLCanvasElement): () => void {
   function pickShape() {
     const current = sections.findLast((s) => s.getBoundingClientRect().top < innerHeight * 0.55) ?? sections[0];
     const next = current.dataset.shape as ShapeName;
-    if (canvas.dataset.current === next) return;
+    if (canvas.dataset.current === next) {
+      if (spot && reduced.matches) refresh();
+      return;
+    }
     shape = next;
+    spot = current.querySelector('[data-dots-here]');
+    spotY = null;
     canvas.dataset.current = next;
     if (reduced.matches) refresh();
   }

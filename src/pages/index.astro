@@ -82,6 +82,7 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
     <section id="contact" class="contact" data-shape="hello">
       <div class="text">
         <h2 class="visually-hidden">Let's talk</h2>
+        <div class="greeting" data-dots-here aria-hidden="true"></div>
         <p>I'm looking for an applied AI role.</p>
         <div class="actions">
           <a class="button" href="mailto:njamescarrillo@gmail.com">Email me</a>
@@ -113,14 +114,20 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
   .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(32px, 6vw, 96px); margin-top: 48px; }
   .jobs p { max-width: 48ch; color: var(--muted); }
 
-  .contact { align-items: flex-end; justify-content: center; padding-bottom: 16vh; text-align: center; }
+  .contact { justify-content: center; text-align: center; }
+  /* The dots spell "Let's talk" in this space. */
+  .greeting { width: min(86vw, 150vh, 980px); aspect-ratio: 700 / 190; margin: 0 auto 12px; }
   .contact .text { width: auto; }
   .contact .text p { margin: auto; }
   .contact .actions { justify-content: center; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+  @media (max-height: 500px) {
+    .greeting { width: min(86vw, 110vh); }
+  }
+
   @media (max-width: 820px) {
-    section { align-items: flex-end; padding-bottom: 96px; }
+    section:not(.contact) { align-items: flex-end; padding-bottom: 96px; }
     .text { width: 100%; }
     .experience { padding-top: 120px; }
     .jobs { grid-template-columns: minmax(0, 1fr); gap: 34px; }

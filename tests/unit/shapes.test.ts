@@ -68,25 +68,20 @@ describe('layout', () => {
   };
 
   it('caps the portrait at 600px on big screens', () => {
-    expect(place('face', 1900, 902).size).toBeLessThanOrEqual(600);
-    expect(place('face', 3840, 2160).size).toBeLessThanOrEqual(600);
+    expect(place(1900, 902).size).toBeLessThanOrEqual(600);
+    expect(place(3840, 2160).size).toBeLessThanOrEqual(600);
   });
 
   for (const [w, h] of [[1024, 700], [1280, 720], [1900, 902]]) {
     it(`keeps shapes off the text at ${w}x${h}`, () => {
-      const { cx, size } = place('face', w, h);
+      const { cx, size } = place(w, h);
       expect(cx - size / 2).toBeGreaterThanOrEqual(textRight(w) - 1);
       expect(cx + size / 2).toBeLessThanOrEqual(w);
     });
   }
 
-  it('keeps the greeting clear of the text on a sideways phone', () => {
-    const { cy, size } = place('hello', 844, 390);
-    expect(cy + (size * 190) / 700 / 2).toBeLessThan(390 * 0.62);
-  });
-
   it('sits in the top part of a phone screen', () => {
-    const { cy, size } = place('face', 390, 800);
+    const { cy, size } = place(390, 800);
     expect(cy + size / 2).toBeLessThan(800 * 0.55);
   });
 });

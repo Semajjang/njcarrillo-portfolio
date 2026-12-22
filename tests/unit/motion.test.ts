@@ -5,7 +5,7 @@ import { matchShape, poseShape, scatterShape, type Point } from '../../src/dots/
 
 const w = 1280;
 const h = 720;
-const scene = (seconds: number): Scene => ({ box: place('paw', w, h), width: w, height: h, seconds });
+const scene = (seconds: number): Scene => ({ box: place(w, h), width: w, height: h, seconds });
 const away = { x: -999, y: -999 };
 const points: Point[] = Array.from({ length: 200 }, (_, i) => ({ kind: 'fixed', x: (i % 20) / 20 - 0.5, y: i / 200 - 0.5, level: 0.5, r: 1.5 }));
 
