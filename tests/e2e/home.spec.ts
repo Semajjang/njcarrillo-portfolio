@@ -10,7 +10,7 @@ const text = [
   'Undergraduate thesis, 2026',
   'Watches you exercise and speaks up when your form is off. It runs on a computer the size of a card.',
   'Website, search and ads for a 24/7 roadside-assistance company.',
-  'An app that turns typed or spoken requests into blockchain transactions.',
+  'An app that turns plain English into blockchain transactions.',
   'An online enrollment system, built to replace paper forms at a barangay daycare in Cainta.',
   'BS Computer Science, specializing in AI',
   "I'm looking for an applied AI role.",
