@@ -77,5 +77,6 @@ test('experience lists each place with its dates, newest first', async ({ page }
   await page.goto('/');
   await expect(page.locator('#experience h2')).toHaveText('Experience');
   await expect(page.locator('.jobs h3')).toHaveText(['FastRescue247', 'The Blocklabs', 'St. Joseph Daycare', 'Mapúa University']);
+  await expect(page.locator('.jobs .role')).toContainText(['Web and technical consultant', 'Software Engineer Intern', 'Web project', 'BS Computer Science']);
   await expect(page.locator('.jobs .when')).toHaveText(['2026 to present', 'April to July 2026', '2026', 'Graduated September 2026']);
 });
