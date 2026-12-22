@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, note, shape, madeWith, links } = entry.data;
+const { Content } = await render(entry);
+const names = new Intl.ListFormat('en-GB').format(madeWith);
+---
+
+<Base title={`${title} | Nathaniel James Carrillo`} description={summary}>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <main>
+    <section class="intro" data-shape={shape}>
+      <div class="text">
+        <h1>{title}</h1>
+        <p>{summary}</p>
+        {note && <p class="note">{note}</p>}
+      </div>
+    </section>
+    <article data-shape="calm">
+      <Content />
+      {links.length > 0 && (
+        <div class="actions">
+          {links.map(({ label, url }, i) => <a class:list={['button', i > 0 && 'secondary']} href={url}>{label}</a>)}
+        </div>
+      )}
+      <p class="credit">Made with {names}.</p>
+      <p><a href="/#work">Back to all work</a></p>
+    </article>
+  </main>
+</Base>
+
+<script>
+  import { startDots } from '../dots';
+
+  startDots(document.querySelector<HTMLCanvasElement>('#dots')!);
+</script>
+
+<style>
+  #dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: relative; z-index: 1; }
+
+  .intro { min-height: 100vh; padding: 110px var(--gutter); display: flex; align-items: center; }
+  .text { width: min(50%, 640px); }
+  .text p { max-width: 34ch; margin-top: 28px; color: var(--muted); font-size: clamp(19px, 1.6vw, 23px); }
+  .text .note { margin-top: 16px; color: var(--ink); font-size: 18px; font-weight: 500; }
+  h1 { font-size: clamp(46px, 6.4vw, 96px); }
+
+  article { padding: 40px var(--gutter) 120px; }
+  article > :global(*) { max-width: 66ch; }
+  article :global(h2) { margin: 64px 0 16px; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -0.02em; }
+  article :global(p) { margin-bottom: 18px; color: #d3d8f5; }
+
+  /* A process drawn as dots joined by a line. */
+  article :global(.steps) { max-width: 1000px; margin: 32px 0 40px; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; list-style: none; }
+  article :global(.steps li) { position: relative; padding-top: 34px; color: var(--muted); font-size: 17px; line-height: 1.45; }
+  article :global(.steps li::before) { content: ''; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--dot); }
+  article :global(.steps li:last-child::before) { background: var(--accent); }
+  article :global(.steps li:not(:last-child)::after) { content: ''; position: absolute; top: 7px; left: 26px; right: -18px; border-top: 2px dotted var(--dot); opacity: 0.6; }
+  article :global(.steps b) { display: block; color: var(--ink); font-weight: 600; }
+
+  article :global(.bars) { margin: 28px 0 32px; padding: 0; list-style: none; }
+  article :global(.bars li) { margin-bottom: 18px; }
+  article :global(.bars li::after) { content: ''; display: block; width: calc(var(--value) * 1%); height: 12px; margin-top: 6px; border-radius: 6px; background: var(--dot); }
+  article :global(.bars .key::after) { background: var(--accent); }
+  article :global(.bars b) { font-weight: 600; }
+
+  .credit { margin-top: 56px; }
+  article .credit { color: var(--muted); font-size: 17px; }
+
+  @media (max-width: 820px) {
+    .intro { align-items: flex-end; padding-bottom: 96px; }
+    .text { width: 100%; }
+    h1 { font-size: clamp(42px, 13vw, 64px); }
+    article :global(.steps) { grid-auto-flow: row; gap: 0; }
+    article :global(.steps li) { padding: 0 0 26px 34px; }
+    article :global(.steps li::before) { top: 4px; }
+    article :global(.steps li:not(:last-child)::after) { top: 28px; bottom: 2px; left: 7px; right: auto; border-top: 0; border-left: 2px dotted var(--dot); }
+  }
+</style>
