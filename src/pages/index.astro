@@ -58,25 +58,41 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
     </section>
 
     <section id="experience" class="experience" data-shape="calm">
-      <h2>Real work for real people</h2>
-      <div class="jobs">
-        <div>
-          <h3>St. Joseph Daycare</h3>
-          <p>Built to replace paper enrollment for a barangay daycare in Cainta with an online system.</p>
-        </div>
-        <div>
-          <h3>The Blocklabs</h3>
-          <p>Internship, April to July 2026. An app that turns typed or spoken requests into blockchain transactions.</p>
-        </div>
-        <div>
-          <h3>FastRescue247</h3>
-          <p>Web and technical consultant, 2026 to present. Website, search and ads for a roadside-assistance company.</p>
-        </div>
-        <div>
-          <h3>Mapúa University</h3>
-          <p>BS Computer Science, specializing in AI. Graduated September 2026.</p>
-        </div>
-      </div>
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li class="now">
+          <p class="when">2026 to present</p>
+          <div>
+            <h3>FastRescue247</h3>
+            <p class="role">Web and technical consultant</p>
+          </div>
+          <p>Website, search and ads for a 24/7 roadside-assistance company.</p>
+        </li>
+        <li>
+          <p class="when">April to July 2026</p>
+          <div>
+            <h3>The Blocklabs</h3>
+            <p class="role">Intern</p>
+          </div>
+          <p>An app that turns typed or spoken requests into blockchain transactions.</p>
+        </li>
+        <li>
+          <p class="when">2026</p>
+          <div>
+            <h3>St. Joseph Daycare</h3>
+            <p class="role">Web project</p>
+          </div>
+          <p>An online enrollment system, built to replace paper forms at a barangay daycare in Cainta.</p>
+        </li>
+        <li>
+          <p class="when">Graduated September 2026</p>
+          <div>
+            <h3>Mapúa University</h3>
+            <p class="role">BS Computer Science, specializing in AI</p>
+          </div>
+          <p>Where PetNutriBot, PhilMatch and PoseCoach began.</p>
+        </li>
+      </ol>
     </section>
 
     <section id="contact" class="contact" data-shape="hello">
@@ -111,8 +127,22 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
 
   .experience { display: block; min-height: 60vh; }
   .experience h2 { font-size: clamp(34px, 4vw, 56px); }
-  .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(32px, 6vw, 96px); margin-top: 48px; }
-  .jobs p { max-width: 48ch; color: var(--muted); }
+  .jobs { margin: 52px 0 0; padding: 0; list-style: none; }
+  .jobs li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.3fr);
+    gap: 8px clamp(24px, 4vw, 64px);
+    align-items: baseline;
+    padding: 0 0 44px 40px;
+  }
+  .jobs li:last-child { padding-bottom: 0; }
+  .jobs p { color: var(--muted); }
+  .jobs .when { color: var(--ink); font-weight: 500; }
+  /* Dots joined by a line. The orange one is current. */
+  .jobs li::before { content: ''; position: absolute; top: 9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--dot); }
+  .jobs .now::before { background: var(--accent); }
+  .jobs li:not(:last-child)::after { content: ''; position: absolute; top: 33px; bottom: -1px; left: 7px; border-left: 2px dotted var(--dot); opacity: 0.6; }
 
   .contact { justify-content: center; text-align: center; }
   /* The dots spell "Let's talk" in this space. */
@@ -144,6 +174,8 @@ const photo = await getImage({ src: me, width: 480, format: 'webp' });
     section:not(.contact) { align-items: flex-end; padding-bottom: 96px; }
     .text { width: 100%; }
     .experience { padding-top: 120px; }
-    .jobs { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .jobs li { grid-template-columns: minmax(0, 1fr); padding: 0 0 36px 34px; }
+    .jobs li::before { top: 5px; }
+    .jobs li:not(:last-child)::after { top: 28px; }
   }
 </style>

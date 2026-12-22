@@ -9,10 +9,10 @@ const text = [
   'Finds the right job for a resume, then explains why it fits.',
   'Undergraduate thesis, 2026',
   'Watches you exercise and speaks up when your form is off. It runs on a computer the size of a card.',
-  'Built to replace paper enrollment for a barangay daycare in Cainta with an online system.',
-  'Internship, April to July 2026. An app that turns typed or spoken requests into blockchain transactions.',
-  'Web and technical consultant, 2026 to present. Website, search and ads for a roadside-assistance company.',
-  'BS Computer Science, specializing in AI. Graduated September 2026.',
+  'Website, search and ads for a 24/7 roadside-assistance company.',
+  'An app that turns typed or spoken requests into blockchain transactions.',
+  'An online enrollment system, built to replace paper forms at a barangay daycare in Cainta.',
+  'BS Computer Science, specializing in AI',
   "I'm looking for an applied AI role.",
 ];
 
@@ -70,4 +70,11 @@ test('has a tab icon and a home screen icon', async ({ page, request }) => {
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain(type);
   }
+});
+
+test('experience lists each place with its dates, newest first', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#experience h2')).toHaveText('Experience');
+  await expect(page.locator('.jobs h3')).toHaveText(['FastRescue247', 'The Blocklabs', 'St. Joseph Daycare', 'Mapúa University']);
+  await expect(page.locator('.jobs .when')).toHaveText(['2026 to present', 'April to July 2026', '2026', 'Graduated September 2026']);
 });
