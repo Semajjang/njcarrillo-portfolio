@@ -56,3 +56,9 @@ for (const width of [360, 820, 1920]) {
     expect(overflow).toEqual([]);
   });
 }
+
+test('contact links go to the right places', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/njccarrillo/');
+  await expect(page.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:njamescarrillo@gmail.com');
+});
