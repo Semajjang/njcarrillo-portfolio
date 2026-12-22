@@ -50,6 +50,8 @@ for (const [slug, { title, shape, madeWith }] of Object.entries(pages)) {
 test('PoseCoach gives the result for new people and is not called published', async ({ page }) => {
   await page.goto('/posecoach');
   await expect(page.locator('article')).toContainText('65%');
+  await expect(page.locator('article')).toContainText('24%');
+  await expect(page.locator('article')).toContainText('about 58%');
   await expect(page.locator('article')).not.toContainText(/published/i);
 });
 
@@ -57,4 +59,5 @@ test('PhilMatch says how it was graded and what was not proven', async ({ page }
   await page.goto('/philmatch');
   await expect(page.locator('article')).toContainText('graded by an AI model');
   await expect(page.locator('article')).toContainText('not statistically significant');
+  await expect(page.locator('article')).toContainText('did not beat matching by meaning alone');
 });

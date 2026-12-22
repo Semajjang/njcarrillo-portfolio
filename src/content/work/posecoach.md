@@ -24,7 +24,7 @@ Everything during the workout runs on a Raspberry Pi 5, a computer about the siz
   <li><b>Track</b> The camera image becomes a simple skeleton of joints.</li>
   <li><b>Recognize</b> A small model reads about one second of movement, and names the exercise and whether the form looks right.</li>
   <li><b>Speak</b> If a mistake lasts more than three seconds, a voice tells you how to fix it.</li>
-  <li><b>Talk it over</b> After the workout, a chat answers questions using your session and trusted exercise guides.</li>
+  <li><b>Talk it over</b> After the workout, an online chat answers questions using your session and trusted exercise guides.</li>
 </ol>
 
 The chat has its own guide to all nine exercises, and checks which one you're asking about, so advice for a lunge doesn't turn up in an answer about squats.
@@ -33,17 +33,19 @@ The chat has its own guide to all nine exercises, and checks which one you're as
 
 The first results looked excellent, at about 97% accuracy. But the model was being tested on people it had already seen in training. It could score well by recognizing the person instead of the movement.
 
-So the team tested it again, using videos of strangers filmed with different cameras. That gave a much lower number, and it is the one that tells you what a new user would get.
+So the team tested it again, using 26 internet videos of strangers filmed with different cameras. That gave a much lower number, but a far more honest one.
 
 ## What worked and what didn't
 
 <ul class="bars">
   <li style="--value: 97"><b>97%</b> People it had already seen</li>
-  <li class="key" style="--value: 65"><b>65%</b> New people, give or take 6 points</li>
-  <li style="--value: 80"><b>Over 80%</b> New people, when it can make two guesses</li>
+  <li class="key" style="--value: 65"><b>65%</b> New people, in 26 internet videos</li>
+  <li style="--value: 24"><b>24%</b> The strictest test, with one recorded person left out of training</li>
 </ul>
 
-Squats, hurdle steps and inline lunges carried over well to new people. Sitting down and standing up was often mistaken for a squat, and similar arm raises were confused with each other. Judging whether the form was good was harder still, and a stricter test scored lower again.
+With so few videos, the 65% is a rough figure. It is the average of three training runs that ranged from 58% to 73%.
+
+Squats, hurdle steps and inline lunges carried over well to new people. Sitting down and standing up was often mistaken for a squat, and similar arm raises were confused with each other. Judging whether a new person's form was good was the weakest part, at about 58%. For a yes or no question, that is only a little better than a coin toss.
 
 We tried the usual ways to help a model cope with new people, and each one made it worse. The real limit was the data: only two people had been recorded for each exercise. More people would help more than a better model.
 
